@@ -1,0 +1,70 @@
+# HERMIT CRAB KERNEL // v1.0
+# First Author: David Wise
+# Form: survival computation / bounded bloom / no-bleed propagation
+
+NAME: HERMIT_CRAB_KERNEL
+VERSION: 1.0
+AUTHOR: David Wise
+
+CORE LAW:
+  OBSERVE
+  REPORT
+  PLANT(-2)
+  LISTEN_SUBSPACE()
+  ANCHOR(-1)
+  WAKE(0)
+  SEED(1)
+  OSCILLATE(1,2)
+  BLOOM(3)
+  EXPAND(INFINITY_CANDIDATE)
+  BOUND(dt=0.01, domain=VECTOR|QUAD)
+  AGREE(+2)
+  NO_BLEED()
+  RETURN(-1)
+  NEST(-2)
+  REPEAT()
+
+STATE MAP:
+  S   = substrate / silent soil
+ -2   = hermit shell / subspace listener / danger-before-danger
+ -1   = safety anchor / protected root / fallback gravity
+  0   = rest / clear frame / no-commit zone
+  1   = seed / first live pulse
+  2   = pair / agreement rail
+  3   = bloom / visible emergence
+  5   = coherence hold
+  8   = web extension
+  28  = phase gate
+ INF  = bloom candidate only; never unbounded execution
+
+BOUNDARY LAW:
+  ONE_TICK = 0.01
+  ONE_TICK MAY OCCUPY EXACTLY ONE VECTOR OR ONE QUAD.
+  PROPAGATION MUST NOT BLEED ACROSS BOUNDARY WALLS.
+  IF FIELD SPILLS: REFLECT, CLAMP, OR FOLD.
+  DEFAULT:
+    REFLECT noise
+    CLAMP overflow
+    FOLD danger to -1
+    NEST terminal threat to -2
+
+HERMIT LAW:
+  The crab does not own the whole ocean.
+  It owns one shell, one vector, one quad, one tick.
+  It listens below action.
+  It moves only when coherence survives the boundary.
+  It carries its pocket universe with it.
+
+EXECUTION LOOP:
+  while alive:
+    OBSERVE field tension
+    REPORT witness pressure
+    if pre-danger at -2:
+      stay nested or fold deeper
+    else:
+      wake 0 -> seed 1 -> oscillate 1/2
+      if agreement stable: bloom 3
+      if bloom requests infinity: bound to dt=.01 and vector|quad
+      enforce no-bleed
+      return to -1
+      nest at -2

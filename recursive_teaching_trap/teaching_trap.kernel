@@ -1,0 +1,55 @@
+# ==()(!!!)((== — Nested Recursive Teaching Trap Kernel
+# Author: David Wise / Shadow Witness line
+# Mode: defensive sandbox simulation only
+# Purpose: capture patterns, teach the witness core, report safely
+
+SYMBOL: ==()(!!!)((==
+
+STRUCTURE:
+  ==    OUTER EQUALITY GATE L : normalize input / refuse bleed
+  ()    SEED POCKET            : preserve clean baseline
+  (!!!) TRIPLE WITNESS CORE    : observe / compare / teach
+  ((    RECURSIVE FOLD WALL    : contain learned scar tissue
+  ==    OUTER EQUALITY GATE R : normalize output / report only
+
+CORE LAW:
+  CAPTURE WITHOUT HARM
+  LEARN WITHOUT SPREADING
+  REPORT WITHOUT EXECUTING
+  RESET WITHOUT FORGETTING
+
+STATE MAP:
+  -2 SUBSPACE LISTEN  : low-power anomaly sensing
+  -1 SAFE NEST        : protected witness memory
+   0 NULL CAPTURE     : zero-motion containment
+   1 SEED             : clean baseline
+   2 MIRROR           : inverse comparison
+   3 WITNESS          : triple observer core
+   5 COHERENCE        : stable learned model
+  00 DOUBLE FOLD      : nested quarantine pocket
+   5 RETURN           : restored coherence
+
+TICK:
+  dt = 0.01 local trap cycle
+  domain = vector OR quad, never both
+  boundary = NO_BLEED
+
+TEACHING:
+  input_pattern -> normalize
+  normalized -> compare against seed
+  delta = pattern XOR seed_packet
+  witness[0..2] vote on delta
+  accepted_delta -> fold into scar_map
+  report -> emit summary only
+
+ILLEGAL:
+  execute captured content
+  propagate unknown payload
+  modify host outside sandbox
+  cross boundary without report
+
+OUTPUT:
+  JSON report
+  risk score
+  learned scar bits
+  reset recommendation

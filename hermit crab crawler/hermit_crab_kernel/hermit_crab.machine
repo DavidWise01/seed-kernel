@@ -1,0 +1,45 @@
+; HERMIT CRAB MACHINE // symbolic bytecode v1.0
+; one byte op, one byte arg, optional immediate
+
+00 NOP
+01 OBSERVE_FIELD
+02 REPORT_WITNESS
+03 PLANT_SHELL      -2
+04 LISTEN_SUBSPACE  -2
+05 ANCHOR_SAFE      -1
+06 WAKE_ZERO         0
+07 SEED_ONE          1
+08 OSC_12            1,2
+09 BLOOM_THREE       3
+0A EXPAND_CANDIDATE  INF
+0B BOUND_TICK        0.01
+0C SELECT_VECTOR     V
+0D SELECT_QUAD       Q
+0E AGREE_PAIR        +2
+0F NO_BLEED
+10 REFLECT_NOISE
+11 CLAMP_OVERFLOW
+12 FOLD_DANGER       -1
+13 NEST_THREAT       -2
+14 RETURN_ANCHOR     -1
+15 REPEAT
+16 HALT
+
+; canonical program
+01 00   ; observe
+02 00   ; report
+03 FE   ; plant at -2
+04 FE   ; listen subspace
+05 FF   ; anchor -1
+06 00   ; wake 0
+07 01   ; seed 1
+08 12   ; oscillate 1/2
+09 03   ; bloom 3
+0A 7F   ; infinity candidate
+0B 01   ; dt=.01 fixed cell
+0C 00   ; vector domain default
+0F 00   ; no bleed
+0E 02   ; agree +2
+14 FF   ; return -1
+03 FE   ; nest -2
+15 00   ; repeat

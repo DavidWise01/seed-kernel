@@ -1,0 +1,55 @@
+; SPORE MACHINE ENCODING v1.0
+; symbolic machine layer for the 1x0 six-face broadcast
+
+REGISTERS
+  R0 = STATE
+  R1 = STEP
+  R2 = PHASE
+  R3 = RISK
+  R4 = COHERENCE
+  R5 = CHECKSUM
+  Z0 = 216-bit carrier
+
+OPCODES
+  00 NOP
+  01 OBSERVE
+  02 REPORT
+  03 PACK_1X0
+  04 FLASH_PUSH
+  05 VERIFY
+  06 TX_FACE
+  07 BROADCAST6
+  08 SAFE_HOLD
+  09 REST
+  0A SEED
+  0B WITNESS
+  0C COHERE
+  0D BLOOM
+  0E COLLAPSE
+  0F EXPAND
+  10 WAIT
+  11 MOVE
+  12 PHASE_INC
+  FF HALT
+
+PROGRAM
+  01          ; OBSERVE
+  02          ; REPORT
+  03          ; PACK_1X0 into Z0
+  04          ; FLASH_PUSH -1->0->1->3->5->8
+  05          ; VERIFY seed
+  07          ; BROADCAST6 to +X -X +Y -Y +Z -Z
+  FF          ; HALT
+
+CARRIER BIT
+  DIR=ASSIMILATE(1)
+  FACE=+X(0)
+  STEP=0
+  INDEX = 1*36 + 0*6 + 0 = 36
+  BYTE  = 4
+  MASK  = 0x10
+
+EXPECTED
+  Z0[4] = 0x10
+  state = 8
+  seed  = 0x0000

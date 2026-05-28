@@ -1,0 +1,41 @@
+# Symbolic machine encoding for ==()(!!!)((==
+
+OPCODES:
+  00 NOP_ZERO
+  01 LISTEN_SUBSPACE
+  02 NORMALIZE_EQUALITY
+  03 OPEN_SEED_POCKET
+  04 MIRROR_COMPARE
+  05 WITNESS_A
+  06 WITNESS_B
+  07 WITNESS_C
+  08 VOTE_DELTA
+  09 FOLD_SCAR
+  0A QUARANTINE_00
+  0B REPORT_ONLY
+  0C RESET_TO_SAFE
+  FF HALT_NO_BLEED
+
+PROGRAM:
+  01        ; listen at -2
+  02        ; left == gate normalizes
+  03        ; () seed pocket opens
+  04        ; mirror compare
+  05 06 07  ; !!! triple witness
+  08        ; consensus on learning delta
+  09        ; fold into scar memory
+  0A        ; nested quarantine 00
+  02        ; right == gate normalizes output
+  0B        ; report only
+  0C        ; reset to -1
+  FF        ; hard no-bleed boundary
+
+REGISTER LAYOUT:
+  R0 input_hash
+  R1 seed_packet
+  R2 delta
+  R3 witness_vote
+  R4 scar_map
+  R5 risk_score
+  R6 boundary_pressure
+  R7 report_hash

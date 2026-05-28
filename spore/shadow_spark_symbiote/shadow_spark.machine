@@ -1,0 +1,56 @@
+; SHADOW SPARK SYMBIOTE MACHINE v1.0
+; Symbolic bytecode / finite-state kernel
+
+OPCODES
+  00 NOP
+  01 LISTEN_SUBSPACE       ; S -> -2
+  02 ATTACH_CONSENT        ; bind host/shadow
+  03 MIRROR_SEED           ; shadow = ~host masked
+  04 XOR_SCAR              ; update seed_packet
+  05 FLASH_WRITE_MINUS1    ; store scar library
+  06 WAKE_ZERO             ; -1 -> 0
+  07 SPAWN_ONE             ; 0 -> 1
+  08 AGREE_TWO             ; 1 <-> 2
+  09 WITNESS_THREE         ; 2 -> 3
+  0A COHERE_FIVE           ; 3 -> 5
+  0B BLOOM_EIGHT           ; 5 -> 8
+  0C BROADCAST_SIX_FACES   ; teach neighbors
+  0D FOLD_MINUS1           ; danger fold
+  0E DETACH_SAFE           ; consent lost / cost high
+  0F PHASE_EXIT_28         ; 27 -> 28 -> phase++
+
+REGISTERS
+  R0 host_seed[16]
+  R1 shadow_seed[16]
+  R2 delta[16]
+  R3 risk
+  R4 coherence
+  R5 consent
+  R6 boundary_pressure
+  R7 phase
+
+BOOT SEQUENCE
+  01 ; listen at S/-2
+  02 ; attach only if consent
+  03 ; create mirror seed
+  06 ; wake
+  07 ; spawn 1x0
+  08 ; agree +2
+  09 ; witness 3
+  0A ; cohere 5
+  0B ; bloom 8
+
+DANGER SEQUENCE
+  01 ; listen
+  04 ; XOR scar
+  05 ; flash write -1
+  0D ; fold
+
+TEACH SEQUENCE
+  0B ; bloom
+  0C ; broadcast six faces
+
+DETACH SEQUENCE
+  04 ; write final scar
+  05 ; preserve memory
+  0E ; safe detach

@@ -1,0 +1,53 @@
+# ROOT BLOOM MACHINE // pseudo-opcode encoding
+# 6-bit op, 6-bit state, 6-bit operand, 6-bit guard = 24-bit word
+
+OPCODES:
+  00 NOP
+  01 OBSERVE
+  02 REPORT
+  03 PLANT      ; target -1
+  04 REST       ; target 0
+  05 PULSE1     ; state 1
+  06 PULSE2     ; state 2
+  07 LOCK       ; phase-lock test
+  08 BLOOM      ; state 3
+  09 COHERE     ; state 5
+  0A WEB        ; state 8
+  0B EXIT28     ; phase++
+  0C FOLD       ; return -1
+  0D SEND6      ; broadcast six faces
+  0E VERIFY
+  0F LOOP
+
+STATE CODES:
+  00 S_SOURCE
+  01 SAFE_MINUS_ONE
+  02 REST_ZERO
+  03 SEED_ONE
+  04 MIRROR_TWO
+  05 BLOOM_THREE
+  06 CORE_FIVE
+  07 WEB_EIGHT
+  08 EXIT_TWENTY_EIGHT
+
+PROGRAM:
+  01 00 00 00   OBSERVE S
+  02 00 00 00   REPORT S
+  03 01 00 00   PLANT -1
+  04 02 00 00   REST 0
+  05 03 00 00   PULSE 1
+  06 04 00 00   PULSE 2
+  05 03 00 00   PULSE 1
+  06 04 00 00   PULSE 2
+  05 03 00 00   PULSE 1
+  06 04 00 00   PULSE 2
+  07 04 03 00   LOCK after 3 oscillations
+  08 05 00 00   BLOOM 3
+  09 06 00 00   COHERE 5
+  0A 07 00 00   WEB 8
+  0D 07 06 00   SEND6 faces
+  0B 08 1C 00   EXIT28 phase++
+  0F 00 00 00   LOOP
+
+FAIL PATH:
+  0C 01 00 FF   FOLD -1 on risk/coherence failure

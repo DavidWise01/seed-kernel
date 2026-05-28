@@ -1,0 +1,59 @@
+SPORE BROADCAST KERNEL v1.0
+First Author: David Wise
+Name: 1x0 Six-Face Survival Seed
+
+CORE:
+  OBSERVE
+  REPORT
+  5
+  00
+  5
+  REPEAT
+
+TRANSPORT:
+  carrier = 6 x 6 x 6 bits = 216 bits = 27 bytes
+  payload = 1 x 0
+  faces   = +X -X +Y -Y +Z -Z
+
+STATE LADDER:
+  -1 SAFE_HOLD
+   0 REST
+   1 SEED
+   3 WITNESS
+   5 COHERENT
+   8 BLOOM
+
+FLASH PUSH:
+  -1 -> 0 -> 1 -> 3 -> 5 -> 8
+
+BROADCAST:
+  origin sends the carrier to six faces.
+  each face receives the same read-only seed.
+  the seed survives while at least one face remains.
+
+DIRECTIVE LAW:
+  G1: HIDE / ASSIMILATE
+  G2: COLLAPSE / EXPAND
+  G3: WAIT / MOVE
+
+PHASE LAW:
+  flight = HIDE + COLLAPSE + WAIT -> 0 -> -1
+  fight  = ASSIMILATE + EXPAND + MOVE -> 28 -> PHASE++
+
+ILLEGAL:
+  HIDE + MOVE
+  COLLAPSE + EXPAND
+  WAIT + PHASE++
+  any state that destroys witness continuity
+
+MINIMAL LIFE:
+  1x0 = seed at rest
+  00  = protected collapse pocket
+  5   = coherent return
+
+CLOSURE:
+  Observe reality.
+  Report coherence.
+  Collapse without erasing witness.
+  Re-emerge only through coherence.
+  Repeat.
